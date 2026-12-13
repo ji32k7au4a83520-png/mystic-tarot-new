@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星語秘儀｜黑金塔羅互動占卜與能量指引系統</title>
+  <style>
+    :root {
+      --bg-obsidian: #08080c;
+      --bg-velvet: #12121a;
+      --bg-card: #171622;
+      --gold-bright: #f3d78a;
+      --gold-main: #d4af37;
+      --gold-deep: #9e7b24;
+      --gold-glow: rgba(212, 175, 55, 0.32);
+      --gold-border: rgba(212, 175, 55, 0.38);
+      --text-main: #f4efe6;
+      --text-muted: #a69e8e;
+      --purple-mystic: #7c5dfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Noto Sans TC", Georgia, serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(124, 93, 250, 0.08) 0%, transparent 45%),
+        var(--bg-obsidian);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 64px;
+      overflow-x: hidden;
+    }
+
+    /* 歡迎用戶全螢幕遮罩 */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.16) 0%, transparent 58%),
+        radial-gradient(circle at center, #14131d 0%, #050508 85%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .welcome-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-box {
+      max-width: 480px;
+      width: 100%;
+      background: linear-gradient(165deg, rgba(24, 23, 34, 0.95), rgba(12, 12, 18, 0.98));
+      border: 1.5px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 36px rgba(212, 175, 55, 0.14);
+      animation: floatUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .welcome-box::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .welcome-emblem {
+      font-size: 2.5rem;
+      color: var(--gold-bright);
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: pulseGold 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 12px rgba(212, 175, 55, 0.45); }
+      50% { transform: scale(1.06); text-shadow: 0 0 24px rgba(243, 215, 138, 0.85); }
+    }
+
+    .welcome-box h2 {
+      font-size: 1.7rem;
+      color: var(--gold-bright);
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-desc {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+
+    .welcome-input-wrap {
+      margin-bottom: 22px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-input-wrap label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .welcome-features {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    header {
+      text-align: center;
+      padding: 36px 20px 22px;
+    }
+
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .user-badge:hover {
+      background: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+    }
+
+    header h1 {
+      font-size: 2.1rem;
+      color: var(--gold-bright);
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 控制面板 */
+    .control-panel {
+      background: linear-gradient(165deg, rgba(23, 22, 34, 0.92), rgba(14, 14, 21, 0.96));
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .input-group {
+      flex: 1 1 260px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: #0b0b11;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s, opacity 0.2s;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f3d78a 0%, #c89d3c 55%, #9e7b24 100%);
+      color: #0e0d12;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(243, 215, 138, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.24);
+    }
+
+    .hint-text {
+      text-align: center;
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      min-height: 24px;
+      letter-spacing: 1px;
+    }
+
+    /* 洗牌疊牌動畫舞台 */
+    .shuffle-stage {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 340px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .shuffle-stage.active {
+      display: flex;
+    }
+
+    .shuffle-deck {
+      position: relative;
+      width: 215px;
+      height: 335px;
+    }
+
+    .shuffle-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.22) 0%, transparent 65%),
+        repeating-linear-gradient(45deg, #15141f 0px, #15141f 8px, #0d0c14 8px, #0d0c14 16px);
+      border: 1.5px solid var(--gold-main);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shuffle-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+    }
+
+    .shuffle-card::after {
+      content: "✶";
+      font-size: 2.6rem;
+      color: var(--gold-bright);
+      text-shadow: 0 0 16px rgba(243, 215, 138, 0.7);
+    }
+
+    .shuffle-card:nth-child(1) {
+      animation: riffleLeft 0.55s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    .shuffle-card:nth-child(2) {
+      animation: riffleCenter 0.55s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    .shuffle-card:nth-child(3) {
+      animation: riffleRight 0.55s ease-in-out infinite alternate;
+      z-index: 3;
+    }
+
+    .shuffle-card:nth-child(4) {
+      animation: riffleTop 0.55s ease-in-out infinite alternate;
+      z-index: 4;
+    }
+
+    @keyframes riffleLeft {
+      0% { transform: translateX(0) rotate(0deg); }
+      100% { transform: translateX(-95px) translateY(-10px) rotate(-14deg); }
+    }
+
+    @keyframes riffleCenter {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-18px) scale(1.03); }
+    }
+
+    @keyframes riffleRight {
+      0% { transform: translateX(0) rotate(0deg); }
+      100% { transform: translateX(95px) translateY(-10px) rotate(14deg); }
+    }
+
+    @keyframes riffleTop {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(12px) rotate(5deg); }
+    }
+
+    /* 牌陣展示區 */
+    .cards-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 26px;
+      margin-bottom: 34px;
+      perspective: 1200px;
+    }
+
+    .card-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: dealCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes dealCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slot-label {
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+    }
+
+    /* 3D 翻牌結構 */
+    .card {
+      width: 215px;
+      height: 335px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card:hover:not(.is-flipped) {
+      transform: translateY(-6px);
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+    }
+
+    /* 塔羅牌背：黑金星象陣圖騰 */
+    .card-back {
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.2) 0%, transparent 62%),
+        repeating-linear-gradient(45deg, #14131e 0px, #14131e 9px, #0c0b12 9px, #0c0b12 18px);
+      border: 1.5px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .card-back-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 11px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .card-back-inner::before {
+      content: "✦          ✦";
+      position: absolute;
+      top: 10px;
+      font-size: 0.75rem;
+      color: var(--gold-main);
+      letter-spacing: 4px;
+    }
+
+    .card-back-inner::after {
+      content: "✦          ✦";
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.75rem;
+      color: var(--gold-main);
+      letter-spacing: 4px;
+    }
+
+    .tarot-seal {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-main);
+      box-shadow: inset 0 0 14px rgba(212, 175, 55, 0.28), 0 0 16px rgba(212, 175, 55, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: var(--gold-bright);
+    }
+
+    .card-back span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+    }
+
+    /* 塔羅牌面：黑金古典牌框 + 羅馬數字 */
+    .card-front {
+      background: linear-gradient(170deg, #1d1b2b 0%, #0e0d15 100%);
+      border: 1.5px solid var(--gold-main);
+      transform: rotateY(180deg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-front-frame {
+      flex: 1;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 11px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .tarot-numeral {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--gold-main);
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .card-orientation {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+    }
+
+    .card-orientation.reversed {
+      background: rgba(124, 93, 250, 0.2);
+      color: #cfc3ff;
+      border-color: rgba(124, 93, 250, 0.42);
+    }
+
+    .card-art-ring {
+      width: 78px;
+      height: 78px;
+      margin: 6px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 72%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    .card-icon.is-reversed {
+      transform: rotate(180deg);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 1.5px;
+    }
+
+    .card-keywords {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .card-lucky {
+      font-size: 0.75rem;
+      padding-top: 6px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      color: #e6dec8;
+    }
+
+    /* 解析報告區 */
+    .reading-section {
+      display: none;
+      background: linear-gradient(165deg, rgba(23, 22, 34, 0.95), rgba(13, 13, 20, 0.98));
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 28px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.45s ease;
+    }
+
+    .reading-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reading-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .reading-header h2 {
+      color: var(--gold-bright);
+      font-size: 1.24rem;
+      letter-spacing: 1px;
+    }
+
+    .reading-item {
+      background: rgba(10, 10, 16, 0.8);
+      border-left: 3.5px solid var(--gold-main);
+      border-radius: 8px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+
+    .reading-item h3 {
+      font-size: 1.02rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .reading-item p {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .action-tip {
+      font-size: 0.85rem;
+      color: #d8c28a;
+    }
+
+    /* 歷史紀錄區 */
+    .history-section {
+      background: rgba(18, 18, 26, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .history-header h2 {
+      font-size: 1.08rem;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-card {
+      background: rgba(10, 10, 15, 0.85);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .history-meta {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    @media (max-width: 600px) {
+      .welcome-box { padding: 30px 20px; }
+      .welcome-box h2 { font-size: 1.45rem; }
+      header h1 { font-size: 1.6rem; }
+      .shuffle-stage { height: 295px; }
+      .shuffle-deck, .card { width: 180px; height: 285px; }
+      @keyframes riffleLeft {
+        0% { transform: translateX(0) rotate(0deg); }
+        100% { transform: translateX(-65px) translateY(-8px) rotate(-12deg); }
+      }
+      @keyframes riffleRight {
+        0% { transform: translateX(0) rotate(0deg); }
+        100% { transform: translateX(65px) translateY(-8px) rotate(12deg); }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 歡迎用戶畫面 -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-box">
+      <div class="welcome-emblem">☽ ✶ ☀</div>
+      <h2>星語秘儀塔羅殿堂</h2>
+      <p class="welcome-desc">
+        當星辰與牌陣交會，內心深處的答案將悄然浮現。<br />
+        請留下你的稱呼，開啟專屬的塔羅占卜儀式。
+      </p>
+      <div class="welcome-input-wrap">
+        <label for="nicknameInput">你的專屬稱呼（選填，將顯示於牌陣指引中）</label>
+        <input type="text" id="nicknameInput" placeholder="例如：星旅人、小月、或你的名字" maxlength="16" />
+      </div>
+      <button class="btn-primary" id="enterAppBtn" style="width: 100%; padding: 14px;">
+        踏入塔羅星陣 ✦
+      </button>
+      <div class="welcome-features">
+        <span>✶ 大阿爾克那牌組</span>
+        <span>🔮 正逆位雙向解讀</span>
+        <span>📜 個人占卜手札</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="user-badge" id="userBadge" title="點擊可重新設定暱稱">
+      <span>✶ 歡迎歸來，</span><strong id="displayUserName">星旅人</strong><span>（點擊改名）</span>
+    </div>
+    <h1>✦ 星語秘儀 ✦</h1>
+    <p>黑金塔羅互動占卜系統｜凝視內心困惑，讓古老牌陣為你揭示方向</p>
+  </header>
+
+  <main class="container">
+    <section class="control-panel">
+      <div class="form-row">
+        <div class="input-group">
+          <label for="questionInput">你想向塔羅請示的問題（選填）</label>
+          <input type="text" id="questionInput" placeholder="例如：近期的事業／學業走向？感情與人際指引？" />
+        </div>
+        <div class="input-group">
+          <label for="spreadSelect">選擇塔羅占卜牌陣</label>
+          <select id="spreadSelect">
+            <option value="three">聖三角時間流（過去 ／ 現在 ／ 未來）</option>
+            <option value="single">每日單張神諭（核心能量啟示）</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-primary" id="drawBtn">開始洗牌並抽牌</button>
+        <button class="btn-secondary" id="flipAllBtn" style="display: none;">一鍵全部翻開</button>
+      </div>
+    </section>
+
+    <div class="hint-text" id="hintText">請輸入問題並點擊「開始洗牌並抽牌」</div>
+
+    <!-- 洗牌疊牌動畫舞台 -->
+    <section class="shuffle-stage" id="shuffleStage" aria-hidden="true">
+      <div class="shuffle-deck">
+        <div class="shuffle-card"></div>
+        <div class="shuffle-card"></div>
+        <div class="shuffle-card"></div>
+        <div class="shuffle-card"></div>
+      </div>
+    </section>
+
+    <!-- 牌卡展示舞台 -->
+    <section class="cards-stage" id="cardsStage"></section>
+
+    <!-- 詳細牌義解析區 -->
+    <section class="reading-section" id="readingSection">
+      <div class="reading-header">
+        <h2 id="readingTitle">✦ 塔羅牌陣深度解析</h2>
+        <button class="btn-secondary" id="copyBtn">複製占卜結果</button>
+      </div>
+      <div id="readingContent"></div>
+    </section>
+
+    <!-- 占卜歷史紀錄（localStorage） -->
+    <section class="history-section">
+      <div class="history-header">
+        <h2>📜 塔羅占卜手札（自動儲存於本機）</h2>
+        <button class="btn-secondary" id="clearHistoryBtn" style="padding: 6px 14px; font-size: 0.8rem;">清除紀錄</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <script>
+    // 12張大阿爾克那（Major Arcana）塔羅牌庫
+    const TAROT_DECK = [
+      {
+        id: 0,
+        numeral: "0 · THE FOOL",
+        name: "愚者",
+        icon: "🃏",
+        keywords: "純真啟程・冒險・無限可能",
+        luckyColor: "香檳金",
+        upright: "全新的旅程正等待著你，放下過去的包袱與過度計算，順從直覺勇敢踏出第一步吧。",
+        reversed: "目前可能過於衝動或忽略潛在風險，在做出決定前先停下來確認細節與退路。",
+        action: "今天嘗試一件平時不敢輕易嘗試的新事物。"
+      },
+      {
+        id: 1,
+        numeral: "I · THE MAGICIAN",
+        name: "魔術師",
+        icon: "🪄",
+        keywords: "創造力・顯化・掌握資源",
+        luckyColor: "曜石金",
+        upright: "你已具備完成目標所需的所有條件與才華，現在正是主動出擊、將想法化為現實的時刻。",
+        reversed: "能量有些分散或缺乏自信，導致計畫停留在空想階段，先集中火力完成一件事。",
+        action: "列出你手邊擁有的優勢，並立即啟動第一步行動。"
+      },
+      {
+        id: 2,
+        numeral: "II · HIGH PRIESTESS",
+        name: "女祭司",
+        icon: "🌙",
+        keywords: "直覺・靜觀・深層智慧",
+        luckyColor: "月光銀",
+        upright: "外在局勢尚未完全明朗，此時不宜急躁行動，靜下心傾聽內在直覺會給你最準確的答案。",
+        reversed: "過度壓抑真實感受或被外界雜音干擾，試著獨處片刻重新找回內心的平靜。",
+        action: "睡前寫下腦海浮現的第一個靈感或夢境片段。"
+      },
+      {
+        id: 3,
+        numeral: "III · THE EMPRESS",
+        name: "皇后",
+        icon: "👑",
+        keywords: "豐盛・滋養・美感與創造",
+        luckyColor: "琥珀金",
+        upright: "充滿愛與豐收的能量圍繞著你，無論是人際關係或創作計畫都將迎來溫暖而美好的成長。",
+        reversed: "最近可能過度照顧他人卻忽略自己，記得把溫柔與時間留一點給自己。",
+        action: "好好享用一頓美食，或用喜歡的方式犒賞自己。"
+      },
+      {
+        id: 6,
+        numeral: "VI · THE LOVERS",
+        name: "戀人",
+        icon: "💞",
+        keywords: "契合・選擇・真誠連結",
+        luckyColor: "玫瑰金",
+        upright: "重要的人際互動、合作契機或情感連結正在發生，跟隨內心最真誠的價值觀做出選擇。",
+        reversed: "在關係或抉擇中出現猶豫與拉扯，先釐清自己真正重視的是什麼，避免盲目妥協。",
+        action: "向你在乎的人真誠表達感謝或內心想法。"
+      },
+      {
+        id: 7,
+        numeral: "VII · THE CHARIOT",
+        name: "戰車",
+        icon: "⚔️",
+        keywords: "意志力・突破・目標導向",
+        luckyColor: "古銅金",
+        upright: "憑藉堅定的決心與行動力，你將順利克服眼前的阻礙，快速朝著目標邁進。",
+        reversed: "方向感暫時有些混亂或急於求成，先穩住節奏、重新校準方向再加速。",
+        action: "為本週設定一個明確且可達成的衝刺目標。"
+      },
+      {
+        id: 8,
+        numeral: "VIII · STRENGTH",
+        name: "力量",
+        icon: "🦁",
+        keywords: "內在韌性・溫柔堅定・勇氣",
+        luckyColor: "暖陽金",
+        upright: "真正的力量來自內心的平靜與包容，用溫和而堅定的方式溝通，能化解最棘手的難題。",
+        reversed: "最近可能感到自我懷疑或疲憊，別對自己太苛刻，允許自己有休息與脆弱的空間。",
+        action: "深呼吸三次，肯定自己一路走來的堅持。"
+      },
+      {
+        id: 9,
+        numeral: "IX · THE HERMIT",
+        name: "隱者",
+        icon: "🕯️",
+        keywords: "內省・智慧・獨立探索",
+        luckyColor: "深邃靛",
+        upright: "暫時遠離外界喧囂、向內尋找答案的時刻到了，沉澱思考將為你點亮前方的明燈。",
+        reversed: "過度封閉自己容易陷入孤單或鑽牛角尖，適時向信任的導師或朋友聊聊吧。",
+        action: "安排一段不被打擾的時間，專心閱讀或整理思緒。"
+      },
+      {
+        id: 10,
+        numeral: "X · WHEEL OF FORTUNE",
+        name: "命運之輪",
+        icon: "☸️",
+        keywords: "轉機・順勢・週期更迭",
+        luckyColor: "星辰紫",
+        upright: "命運的齒輪正朝著有利的方向轉動，把握眼前的契機與變化，好運即將降臨。",
+        reversed: "局勢正處於過渡調整期，面對突如其來的變動保持彈性，順勢而為即可。",
+        action: "保持開放心態，接受今天出現的新邀請或新點子。"
+      },
+      {
+        id: 11,
+        numeral: "XI · JUSTICE",
+        name: "正義",
+        icon: "⚖️",
+        keywords: "平衡・因果・理性決斷",
+        luckyColor: "象牙白",
+        upright: "客觀、理性與誠實將為你帶來最公平的結果，過去的努力也將獲得應有的回報。",
+        reversed: "生活或情感的天平有些失衡，檢視是否有逃避面對的問題，重新調整優先順序。",
+        action: "理智分析眼前最困擾你的一件事，列出優缺點。"
+      },
+      {
+        id: 17,
+        numeral: "XVII · THE STAR",
+        name: "星星",
+        icon: "✶",
+        keywords: "希望・療癒・靈感指引",
+        luckyColor: "星河藍",
+        upright: "黑夜過後最亮的星辰正在閃耀，這是一張充滿希望與療癒的牌，請相信未來會越來越好。",
+        reversed: "暫時的低潮讓你對未來有些迷惘，別忘了抬頭看看自己已經擁有多少閃光點。",
+        action: "寫下三個你對未來的美好願景。"
+      },
+      {
+        id: 19,
+        numeral: "XIX · THE SUN",
+        name: "太陽",
+        icon: "☀️",
+        keywords: "成功・喜悅・光明綻放",
+        luckyColor: "耀眼金",
+        upright: "最溫暖光明的大吉兆！陰霾徹底散去，你的熱情與才華將閃耀全場，迎來豐碩成果。",
+        reversed: "雖然整體方向正向，但仍需留意過度樂觀而忽略的小細節，保持踏實就能成功。",
+        action: "大方展現你的笑容與自信，把好能量傳遞出去。"
+      }
+    ];
+
+    const STORAGE_KEY = "mystic_blackgold_tarot_history_v1";
+    const USER_NAME_KEY = "mystic_blackgold_tarot_user_v1";
+
+    let userName = localStorage.getItem(USER_NAME_KEY) || "星旅人";
+    let currentDrawnCards = [];
+    let currentQuestion = "";
+    let currentSpread = "three";
+    let isShuffling = false;
+
+    const welcomeOverlay = document.getElementById("welcomeOverlay");
+    const nicknameInput = document.getElementById("nicknameInput");
+    const enterAppBtn = document.getElementById("enterAppBtn");
+    const userBadge = document.getElementById("userBadge");
+    const displayUserName = document.getElementById("displayUserName");
+
+    const drawBtn = document.getElementById("drawBtn");
+    const flipAllBtn = document.getElementById("flipAllBtn");
+    const shuffleStage = document.getElementById("shuffleStage");
+    const cardsStage = document.getElementById("cardsStage");
+    const readingSection = document.getElementById("readingSection");
+    const readingTitle = document.getElementById("readingTitle");
+    const readingContent = document.getElementById("readingContent");
+    const hintText = document.getElementById("hintText");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    function initUserWelcome() {
+      const savedName = localStorage.getItem(USER_NAME_KEY);
+      if (savedName) {
+        userName = savedName;
+        nicknameInput.value = savedName;
+      }
+      displayUserName.textContent = userName;
+    }
+
+    function enterMainApp() {
+      const inputVal = nicknameInput.value.trim();
+      userName = inputVal || "星旅人";
+      localStorage.setItem(USER_NAME_KEY, userName);
+      displayUserName.textContent = userName;
+      hintText.textContent = `${userName}，請在上方默念問題並點擊「開始洗牌並抽牌」`;
+      welcomeOverlay.classList.add("is-hidden");
+    }
+
+    enterAppBtn.addEventListener("click", enterMainApp);
+    nicknameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") enterMainApp();
+    });
+
+    userBadge.addEventListener("click", () => {
+      nicknameInput.value = userName === "星旅人" ? "" : userName;
+      welcomeOverlay.classList.remove("is-hidden");
+      nicknameInput.focus();
+    });
+
+    function drawUniqueCards(count) {
+      const deckCopy = [...TAROT_DECK];
+      for (let i = deckCopy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deckCopy[i], deckCopy[j]] = [deckCopy[j], deckCopy[i]];
+      }
+      return deckCopy.slice(0, count).map((card) => ({
+        ...card,
+        isReversed: Math.random() < 0.35,
+        flipped: false
+      }));
+    }
+
+    function startShuffleAndDraw() {
+      if (isShuffling) return;
+      isShuffling = true;
+      drawBtn.disabled = true;
+      flipAllBtn.style.display = "none";
+
+      currentQuestion = document.getElementById("questionInput").value.trim();
+      currentSpread = document.getElementById("spreadSelect").value;
+      const count = currentSpread === "three" ? 3 : 1;
+      currentDrawnCards = drawUniqueCards(count);
+
+      cardsStage.innerHTML = "";
+      readingSection.classList.remove("active");
+      shuffleStage.classList.add("active");
+      hintText.textContent = `🔮 正在為 ${userName} 交錯洗牌並連結星象能量...`;
+
+      setTimeout(() => {
+        shuffleStage.classList.remove("active");
+        renderCards();
+        isShuffling = false;
+        drawBtn.disabled = false;
+      }, 1150);
+    }
+
+    function renderCards() {
+      cardsStage.innerHTML = "";
+      readingSection.classList.remove("active");
+
+      const slotNames =
+        currentSpread === "three"
+          ? ["Ⅰ · 過去之因", "Ⅱ · 現在之境", "Ⅲ · 未來之啟"]
+          : ["✦ 今日神諭啟示 ✦"];
+
+      currentDrawnCards.forEach((card, index) => {
+        const slot = document.createElement("div");
+        slot.className = "card-slot";
+        slot.style.animationDelay = `${index * 0.1}s`;
+
+        const label = document.createElement("div");
+        label.className = "slot-label";
+        label.textContent = slotNames[index];
+
+        const cardEl = document.createElement("div");
+        cardEl.className = "card";
+        cardEl.dataset.index = index;
+
+        const orientationText = card.isReversed ? "逆位 · 內省" : "正位 · 順流";
+        const orientationClass = card.isReversed ? "card-orientation reversed" : "card-orientation";
+        const iconClass = card.isReversed ? "card-icon is-reversed" : "card-icon";
+
+        cardEl.innerHTML = `
+          <div class="card-face card-back">
+            <div class="card-back-inner">
+              <div class="tarot-seal">✶</div>
+              <span>點擊揭示牌面</span>
+            </div>
+          </div>
+          <div class="card-face card-front">
+            <div class="card-front-frame">
+              <div>
+                <div class="tarot-numeral">${card.numeral}</div>
+                <span class="${orientationClass}">${orientationText}</span>
+              </div>
+              <div>
+                <div class="card-art-ring">
+                  <div class="${iconClass}">${card.icon}</div>
+                </div>
+                <div class="card-title">${card.name}</div>
+                <div class="card-keywords">${card.keywords}</div>
+              </div>
+              <div class="card-lucky">幸運色：<strong>${card.luckyColor}</strong></div>
+            </div>
+          </div>
+        `;
+
+        cardEl.addEventListener("click", () => flipSingleCard(index, cardEl));
+
+        slot.appendChild(label);
+        slot.appendChild(cardEl);
+        cardsStage.appendChild(slot);
+      });
+
+      hintText.textContent = "✨ 洗牌完成！請依直覺點擊塔羅牌背（或點「一鍵全部翻開」）";
+      flipAllBtn.style.display = "inline-block";
+    }
+
+    function flipSingleCard(index, cardEl) {
+      if (currentDrawnCards[index].flipped) return;
+      currentDrawnCards[index].flipped = true;
+      cardEl.classList.add("is-flipped");
+      checkAllFlipped();
+    }
+
+    function checkAllFlipped() {
+      const allFlipped = currentDrawnCards.every((c) => c.flipped);
+      if (allFlipped) {
+        hintText.textContent = `🌟 ${userName}，牌陣已全數揭示，請查閱下方的塔羅解析`;
+        flipAllBtn.style.display = "none";
+        showReadingResult();
+        saveHistory();
+      }
+    }
+
+    function showReadingResult() {
+      const slotNames =
+        currentSpread === "three"
+          ? ["過去之因", "現在之境", "未來之啟"]
+          : ["今日神諭啟示"];
+
+      readingTitle.textContent = `✦ 給 ${userName} 的塔羅牌陣深度解析`;
+      readingContent.innerHTML = "";
+
+      currentDrawnCards.forEach((card, idx) => {
+        const position = card.isReversed ? "逆位" : "正位";
+        const meaning = card.isReversed ? card.reversed : card.upright;
+
+        const item = document.createElement("div");
+        item.className = "reading-item";
+        item.innerHTML = `
+          <h3>${slotNames[idx]}：${card.icon} 【${card.name}】（${position}）</h3>
+          <p>${meaning}</p>
+          <div class="action-tip">✶ 塔羅行動指引：${card.action} ｜ 幸運色：${card.luckyColor}</div>
+        `;
+        readingContent.appendChild(item);
+      });
+
+      readingSection.classList.add("active");
+    }
+
+    function saveHistory() {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const summary = currentDrawnCards
+        .map((c) => `${c.name}(${c.isReversed ? "逆" : "正"})`)
+        .join(" → ");
+
+      const newRecord = {
+        time: timeStr,
+        question: currentQuestion || "每日塔羅指引",
+        summary
+      };
+
+      const updated = [newRecord, ...existing].slice(0, 8);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const historyList = document.getElementById("historyList");
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+      if (records.length === 0) {
+        historyList.innerHTML = `<div class="empty-msg">尚無占卜手札，完成抽牌後將自動記錄於此。</div>`;
+        return;
+      }
+
+      historyList.innerHTML = records
+        .map(
+          (r) => `
+          <div class="history-card">
+            <div>
+              <strong>Q：${escapeHtml(r.question)}</strong>
+              <div style="color: #f3d78a; margin-top: 2px;">${r.summary}</div>
+            </div>
+            <div class="history-meta">${r.time}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    drawBtn.addEventListener("click", startShuffleAndDraw);
+
+    flipAllBtn.addEventListener("click", () => {
+      const cardEls = document.querySelectorAll(".card");
+      cardEls.forEach((el, idx) => flipSingleCard(idx, el));
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const qText = currentQuestion ? `問題：${currentQuestion}\n` : "";
+      const cardsText = currentDrawnCards
+        .map((c, i) => {
+          const pos = c.isReversed ? "逆位" : "正位";
+          const desc = c.isReversed ? c.reversed : c.upright;
+          return `${i + 1}. 【${c.name}（${pos}）】${desc}（指引：${c.action}）`;
+        })
+        .join("\n");
+
+      const fullText = `✦ 星語秘儀塔羅｜給 ${userName} 的占卜結果 ✦\n${qText}${cardsText}`;
+      navigator.clipboard.writeText(fullText).then(() => {
+        copyBtn.textContent = "已複製到剪貼簿 ✓";
+        setTimeout(() => (copyBtn.textContent = "複製占卜結果"), 2000);
+      });
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+    });
+
+    initUserWelcome();
+    renderHistory();
+  </script>
+</body>
+</html>
